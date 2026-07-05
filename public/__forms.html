@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Netlify form definitions</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms registration file.
+      Netlify's build-time scanner reads this static HTML to register the
+      "quote" form; the React QuoteForm component POSTs urlencoded data to
+      this path. If you add a field to components/QuoteForm.tsx, add the
+      same field name here too, then redeploy.
+    -->
+    <form name="quote" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="text" name="business" />
+      <input type="text" name="website" />
+      <textarea name="message"></textarea>
+      <input type="text" name="context" />
+    </form>
+  </body>
+</html>
