@@ -11,11 +11,9 @@ export const site = {
     "We build fast, modern, SEO-ready websites that turn searches into customers — usually live in days. Affordable small business websites you own outright, with no monthly subscriptions.",
   /* REPLACE: set this to your real production domain before launch. */
   url: "https://foundonlinenow.com",
-  /* REPLACE: real contact email */
-  email: "hello@foundonlinenow.com",
-  /* REPLACE: real phone number (or set to "" to hide phone mentions) */
-  phone: "(555) 012-3456",
-  phoneHref: "tel:+15550123456",
+  email: "foundonlinenow@protonmail.com",
+  phone: "(469) 403-7520",
+  phoneHref: "tel:+14694037520",
   social: {
     /* REPLACE: real social profile URLs (set to "" to hide an icon) */
     facebook: "https://facebook.com/",

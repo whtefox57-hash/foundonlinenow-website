@@ -26,8 +26,9 @@ npm run build    # production build → static site in ./out
 ## How to edit copy
 
 - **Site-wide details** (name, email, phone, socials, production URL):
-  `lib/site.ts`. Everything marked `/* REPLACE: ... */` needs a real value
-  before launch — especially `site.url`, `site.email`, and `site.phone`.
+  `lib/site.ts`. Email and phone are set to the real values
+  (foundonlinenow@protonmail.com / (469) 403-7520). Still to update before
+  launch: `site.url` (your production domain) and the social links.
 - **Page copy**: each page lives in `app/<page>/page.tsx`; shared sections
   are in `components/` (e.g. `Faq.tsx`, `PricingTiers.tsx`, `Hero.tsx`).
   Copy is plain JSX text — edit and rebuild.
@@ -36,27 +37,35 @@ npm run build    # production build → static site in ./out
 
 ## How to swap images & the logo
 
-The signature visuals (hero browser mockup, Google search phone, laptop+phone
-responsive shot, before/after comparison) are **hand-built HTML/CSS
-components** in `components/mockups/` — they're crisp at any size and add
-zero image weight. Edit them like any other component, or replace one with a
-real screenshot by dropping a file in `public/images/` and swapping the JSX
-(each file's header comment shows how).
+The signature visuals — the Laurel & Oak hero browser mockup with floating
+review/reservation cards, the "landscaper near me" Google search phone, the
+Apexion laptop+phone responsive shot, and the OLD vs NEW website comparison
+— are **hand-built HTML/CSS/SVG recreations of the provided image assets**,
+living in `components/mockups/`. They match the source graphics closely,
+stay razor-sharp at any size, and add zero image weight (better LCP than
+raster screenshots). To use an original raster file instead, drop it in
+`public/images/` and swap the component's JSX for an `<img>` (each file's
+header comment shows how).
 
-Photo slots (chef, landscaper, founder headshot, client screenshots) use the
-`PlaceholderImage` component and are labeled `REPLACE: …` right on the page.
-To fill one in:
+**Photos (v2 upgrade):** the chef photo, landscaper photo, and founder
+headshot couldn't be embedded as files in this build, so those spots ship
+with finished-looking designs instead of photos:
 
-1. Drop the file into `public/images/` (e.g. `public/images/chef.jpg`).
-2. Find the matching `<PlaceholderImage label="REPLACE: chef photo" … />`
-   and add `src="/images/chef.jpg"`. The dashed placeholder styling
-   disappears automatically.
+- Services "who we help" → a trades icon grid. To upgrade: add
+  `public/images/chef.jpg` + `public/images/landscaper.jpg` and follow the
+  `PHOTO UPGRADE (v2)` comment in `app/services/page.tsx`.
+- About founder panel → a branded card. To upgrade: add
+  `public/images/founder.jpg` and follow the `PHOTO UPGRADE (v2)` comment
+  in `app/about/page.tsx`.
 
-**Logo:** the current logo is a generated placeholder (wordmark + pin-as-
-upward-arrow symbol). When the real logo arrives:
+Client screenshots/testimonial photos (hidden sections) use the
+`PlaceholderImage` component — pass `src="/images/…"` once files exist.
 
-- `components/Logo.tsx` — used in the nav and footer (full lockup).
-- `app/icon.svg` — the favicon (symbol only). Keep both in sync.
+**Logo:** `components/Logo.tsx` renders the pin-with-magnifying-glass
+symbol (an exact SVG recreation of the provided logo file) plus the
+wordmark; `app/icon.svg` is the favicon. Keep both in sync. To use the
+original raster logo instead, drop it in `public/images/` and replace the
+SVG in `LogoSymbol`.
 
 ## How to enable the hidden sections
 
@@ -101,15 +110,29 @@ with the email fallback).
 
 ## Deploy to Netlify
 
+**Option A — connect the repo (recommended):**
+
 1. Push this repo to GitHub.
 2. In Netlify: **Add new site → Import an existing project** → pick the repo.
 3. Build settings are auto-detected from `netlify.toml`
    (build: `npm run build`, publish: `out`). Deploy.
-4. After the first deploy, check **Forms** in the Netlify dashboard — the
-   "quote" form should be listed. Add a form notification to your email.
-5. Point your domain at Netlify (**Domain settings → Add custom domain**),
-   then update `site.url` in `lib/site.ts` and redeploy so metadata,
-   sitemap, and Open Graph URLs use the real domain.
+
+**Option B — drag & drop (fastest):**
+
+1. Run `npm run build` locally (or use the pre-built zip).
+2. Go to https://app.netlify.com/drop and drag the **`out` folder** (the
+   folder itself, not a zip of the repo) onto the page.
+3. Note: with drag & drop you'll re-upload after every edit; connecting the
+   repo (Option A) rebuilds automatically on every push.
+
+**After the first deploy (either option):**
+
+1. Check **Forms** in the Netlify dashboard — the "quote" form should be
+   listed. Add a form notification to foundonlinenow@protonmail.com under
+   **Site settings → Forms → Form notifications**.
+2. Point your domain at Netlify (**Domain settings → Add custom domain**),
+   then update `site.url` in `lib/site.ts` and rebuild/redeploy so
+   metadata, sitemap, and Open Graph URLs use the real domain.
 
 ## SEO notes
 

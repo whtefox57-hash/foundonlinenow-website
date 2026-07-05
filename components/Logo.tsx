@@ -1,33 +1,56 @@
 /**
- * Temporary placeholder logo per brief: "FoundOnlineNow" wordmark with
- * "Found" bold in brand blue + a location-pin-as-upward-arrow symbol.
- * REPLACE: when the real logo file arrives, swap the SVG in LogoSymbol and
- * (if it's a full lockup image) the wordmark below. The favicon lives in
- * app/icon.svg — keep it in sync with LogoSymbol.
+ * FoundOnlineNow logo: location pin with a magnifying glass (vector
+ * recreation of the provided logo asset — crisp at every size).
+ * The favicon (app/icon.svg) uses the same symbol; keep them in sync.
  */
 
-export function LogoSymbol({ className = "h-7 w-7" }: { className?: string }) {
+export function LogoSymbol({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 48 48"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
+      {/* map pin */}
       <path
-        d="M16 2.5c-6.1 0-11 4.9-11 11 0 7.6 9.6 15.4 10 15.7.6.5 1.4.5 2 0 .4-.3 10-8.1 10-15.7 0-6.1-4.9-11-11-11z"
+        d="M24 2.5C14.9 2.5 7.5 9.9 7.5 19c0 11.3 14.7 25 15.3 25.6a1.8 1.8 0 0 0 2.4 0C25.8 44 40.5 30.3 40.5 19c0-9.1-7.4-16.5-16.5-16.5z"
         fill="#2563EB"
       />
-      <path
-        d="M16 6.8l5.4 5.9h-3.1v6.5h-4.6v-6.5h-3.1L16 6.8z"
-        fill="#ffffff"
+      {/* magnifying-glass handle: white gap underlay, then blue capsule */}
+      <line
+        x1="29.2"
+        y1="24.2"
+        x2="37"
+        y2="32"
+        stroke="#ffffff"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <line
+        x1="29.2"
+        y1="24.2"
+        x2="37"
+        y2="32"
+        stroke="#2563EB"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      {/* lens ring (interior stays pin-blue) */}
+      <circle
+        cx="23.5"
+        cy="18.5"
+        r="8"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="4"
       />
     </svg>
   );
 }
 
 export default function Logo({
-  symbolClassName = "h-7 w-7",
+  symbolClassName = "h-8 w-8",
   textClassName = "text-lg",
 }: {
   symbolClassName?: string;

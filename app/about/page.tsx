@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import PlaceholderImage from "@/components/PlaceholderImage";
+import { LogoSymbol } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -90,11 +90,24 @@ export default function AboutPage() {
                 className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-brand-soft/60 blur-2xl"
                 aria-hidden="true"
               />
-              <PlaceholderImage
-                label="REPLACE: founder headshot"
-                alt="Portrait of the founder of FoundOnlineNow"
-                className="aspect-[4/5] w-full rounded-[2rem] shadow-card"
-              />
+              {/* PHOTO UPGRADE (v2): swap this branded panel for a real
+                  founder headshot — drop the photo at
+                  /public/images/founder.jpg and replace this div with
+                  <PlaceholderImage src="/images/founder.jpg"
+                  alt="Portrait of the founder of FoundOnlineNow"
+                  label="" className="aspect-[4/5] w-full rounded-[2rem]
+                  shadow-card" /> */}
+              <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-6 rounded-[2rem] border border-slate-200/80 bg-gradient-to-br from-white via-brand-soft/40 to-brand-softer/50 shadow-card">
+                <LogoSymbol className="h-24 w-24" />
+                <div className="text-center">
+                  <p className="text-lg font-extrabold tracking-tight text-ink">
+                    <span className="text-brand">Found</span>OnlineNow
+                  </p>
+                  <p className="mt-1 text-sm text-muted">
+                    Independent web design studio
+                  </p>
+                </div>
+              </div>
               <p className="mt-4 text-center text-sm text-muted">
                 Founder, {site.name}
               </p>

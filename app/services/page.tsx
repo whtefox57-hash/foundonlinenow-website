@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Sparkles, Wrench } from "lucide-react";
+import {
+  AirVent,
+  ArrowRight,
+  Hammer,
+  Scissors,
+  ShieldCheck,
+  Smile,
+  Sparkles,
+  TreePine,
+  UtensilsCrossed,
+  Wrench,
+} from "lucide-react";
 import CtaBlock from "@/components/CtaBlock";
 import BeforeAfter from "@/components/mockups/BeforeAfter";
-import PlaceholderImage from "@/components/PlaceholderImage";
 import PricingTiers from "@/components/PricingTiers";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+
+const trades = [
+  { Icon: TreePine, label: "Landscapers" },
+  { Icon: UtensilsCrossed, label: "Restaurants" },
+  { Icon: Hammer, label: "Contractors" },
+  { Icon: Smile, label: "Dentists" },
+  { Icon: Scissors, label: "Salons" },
+  { Icon: AirVent, label: "HVAC & Repair" },
+];
 
 export const metadata: Metadata = {
   title: "Services & Pricing — Websites from $300",
@@ -75,19 +94,24 @@ export default function ServicesPage() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="grid grid-cols-2 gap-4">
-                {/* Drop the attached trade photos into /public/images and
-                    pass src="/images/chef.jpg" etc. to swap these slots. */}
-                <PlaceholderImage
-                  label="REPLACE: chef photo"
-                  alt="A chef at work in a busy restaurant kitchen"
-                  className="aspect-[3/4] w-full rounded-3xl"
-                />
-                <PlaceholderImage
-                  label="REPLACE: landscaper photo"
-                  alt="A landscaper trimming a lawn outside a home"
-                  className="mt-8 aspect-[3/4] w-full rounded-3xl"
-                />
+              {/* PHOTO UPGRADE (v2): once the chef + landscaper photos are
+                  added to /public/images, swap this grid for two
+                  <PlaceholderImage src="/images/chef.jpg" …/> images —
+                  see README "How to swap images". */}
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {trades.map(({ Icon, label }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center gap-3 rounded-3xl border border-slate-200/80 bg-canvas px-4 py-7 text-center shadow-soft"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft">
+                      <Icon className="h-6 w-6 text-brand" aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-semibold text-ink">
+                      {label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </Reveal>
           </div>
