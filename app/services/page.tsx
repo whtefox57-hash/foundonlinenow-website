@@ -138,7 +138,7 @@ export default function ServicesPage() {
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft">
                 <Wrench className="h-6 w-6 text-brand" aria-hidden="true" />
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">
+              <h2 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">
                 Optional Care Plan
               </h2>
               <p className="mt-1 text-sm font-semibold text-brand-deep">
@@ -159,7 +159,7 @@ export default function ServicesPage() {
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft">
                 <Sparkles className="h-6 w-6 text-brand" aria-hidden="true" />
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">
+              <h2 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">
                 Bigger, custom projects?
               </h2>
               <p className="mt-1 text-sm font-semibold text-brand-deep">

@@ -1,5 +1,6 @@
 import GooglePhoneMockup from "@/components/mockups/GooglePhoneMockup";
 import ResponsiveMockup from "@/components/mockups/ResponsiveMockup";
+import SplitReveal from "@/components/motion/SplitReveal";
 import Reveal from "@/components/Reveal";
 
 /**
@@ -21,9 +22,12 @@ export default function SeoExplainer() {
 
           <Reveal className="order-1 max-w-xl lg:order-2">
             <p className="eyebrow">SEO, in plain language</p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <SplitReveal
+              as="h2"
+              className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+            >
               Why “Getting Found on Google” Actually Matters
-            </h2>
+            </SplitReveal>
             <div className="mt-6 space-y-5 leading-relaxed text-muted">
               <p>
                 When someone searches “landscaper near me” or “best Chinese
@@ -55,7 +59,7 @@ export default function SeoExplainer() {
         {/* answers the silent "does it work on phones?" question */}
         <div className="mt-20 grid items-center gap-12 rounded-3xl border border-slate-200/80 bg-canvas p-8 sm:mt-28 sm:p-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="max-w-lg">
-            <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               One site. Every device. Perfect.
             </h3>
             <p className="mt-4 leading-relaxed text-muted">

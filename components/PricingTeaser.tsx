@@ -16,7 +16,7 @@ export default function PricingTeaser() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <p className="eyebrow">Pricing</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Simple, honest pricing — starting at $300
               </h2>
               <p className="mt-4 max-w-lg leading-relaxed text-muted">

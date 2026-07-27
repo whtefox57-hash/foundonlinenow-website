@@ -20,6 +20,7 @@ const config: Config = {
         ink: "#0F172A",
         muted: "#64748B",
         canvas: "#F8FAFC",
+        night: "#050D1E", // dark chapter (door reveal, finale)
       },
       fontFamily: {
         sans: [
@@ -29,6 +30,13 @@ const config: Config = {
           "system-ui",
           "-apple-system",
           "Segoe UI",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-display)",
+          "var(--font-inter)",
+          "ui-sans-serif",
+          "system-ui",
           "sans-serif",
         ],
       },
@@ -50,10 +58,15 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-6px)" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         float: "float 6s ease-in-out infinite",
         "float-delayed": "float-delayed 7s ease-in-out 1.2s infinite",
+        marquee: "marquee 32s linear infinite",
       },
     },
   },

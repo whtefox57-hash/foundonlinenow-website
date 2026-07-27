@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="container-site flex min-h-[55vh] items-center justify-center py-20">
       <div className="max-w-md text-center">
         <p className="eyebrow">404</p>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           This page wandered off
         </h1>
         <p className="mt-4 leading-relaxed text-muted">

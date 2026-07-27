@@ -28,7 +28,7 @@ export default function WorkPage() {
       <section className="container-site flex min-h-[55vh] items-center justify-center py-20">
         <Reveal className="max-w-lg text-center">
           <p className="eyebrow">Coming soon</p>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Our portfolio is on its way
           </h1>
           <p className="mt-4 leading-relaxed text-muted">

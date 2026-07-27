@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { LogoSymbol } from "@/components/Logo";
+import SplitReveal from "@/components/motion/SplitReveal";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -37,9 +38,12 @@ export default function AboutPage() {
         <div className="container-site grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <Reveal className="max-w-xl">
             <p className="eyebrow">About</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+            <SplitReveal
+              as="h1"
+              className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]"
+            >
               Great businesses deserve to be found.
-            </h1>
+            </SplitReveal>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted">
               <p>
                 I build fast, modern, affordable websites for businesses that
@@ -56,7 +60,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <h2 className="mt-10 text-xl font-bold text-ink">
+            <h2 className="mt-10 font-display text-xl font-bold text-ink">
               How we&apos;re different
             </h2>
             <ul className="mt-4 space-y-3">

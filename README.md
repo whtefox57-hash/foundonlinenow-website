@@ -134,6 +134,34 @@ with the email fallback).
    then update `site.url` in `lib/site.ts` and rebuild/redeploy so
    metadata, sitemap, and Open Graph URLs use the real domain.
 
+## Motion system (GSAP + Lenis)
+
+The site uses the standard award-site stack — [Lenis](https://github.com/darkroomengineering/lenis)
+smooth scrolling synced to [GSAP ScrollTrigger](https://gsap.com) (GSAP and
+all its premium plugins, including SplitText, are free since the Webflow
+acquisition). Everything degrades gracefully: reduced-motion users get a
+fully static site, and all content is in the server-rendered HTML for SEO.
+
+- `components/motion/SmoothScroll.tsx` — Lenis + ScrollTrigger sync,
+  smooth same-page anchor scrolling. Mounted once in `app/layout.tsx`.
+- `components/DoorReveal.tsx` — **the signature**: the pinned, scroll-
+  scrubbed door section on the home page ("Most businesses are invisible
+  online." → doors swing open → "Yours won't be."). Tune the timeline
+  timings there; `end: "+=260%"` controls how long the pin lasts.
+- `components/motion/SplitReveal.tsx` — masked line-by-line headline
+  reveals (SplitText). Used by `SectionHeading` and the page `h1`s.
+- `components/Process.tsx` — horizontally-pinned "How it works" on
+  desktop; vertical list on mobile/reduced-motion.
+- `components/Hero.tsx` — orchestrated entrance timeline + scroll
+  parallax on the mockup.
+- `components/motion/ScrollProgress.tsx` — the hairline progress bar
+  under the nav.
+- `components/TradesMarquee.tsx` — CSS-only marquee strip (auto-paused
+  for reduced motion).
+
+To slow/speed the door, change the `end` percentage and the timeline
+position parameters (the fourth argument of each `.to()`/`.fromTo()`).
+
 ## SEO notes
 
 - Per-page `<title>`, meta description, canonical, and Open Graph tags are

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { flags } from "@/lib/site";
 
 const links = [
@@ -20,6 +21,7 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-canvas/85 backdrop-blur-md">
+      <ScrollProgress />
       <nav
         className="container-site flex h-16 items-center justify-between gap-4"
         aria-label="Main"

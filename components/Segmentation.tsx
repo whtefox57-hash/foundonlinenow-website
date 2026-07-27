@@ -42,7 +42,7 @@ export default function Segmentation() {
   return (
     <section className="container-site py-16 sm:py-20" aria-label="Which best describes you?">
       <div className="mx-auto max-w-3xl">
-        <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+        <h2 className="text-center font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Which best describes you?
         </h2>
 

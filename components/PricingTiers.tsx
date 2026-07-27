@@ -73,7 +73,7 @@ export default function PricingTiers() {
               </span>
             )}
             <p className="eyebrow">{tier.name}</p>
-            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
+            <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink">
               {tier.promise}
             </h3>
             <p className="mt-2 text-lg font-semibold text-brand-deep">

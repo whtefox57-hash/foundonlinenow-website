@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone } from "lucide-react";
+import SplitReveal from "@/components/motion/SplitReveal";
 import QuoteForm from "@/components/QuoteForm";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
@@ -29,9 +30,12 @@ export default function ContactPage() {
       <div className="container-site grid items-start gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20">
         <Reveal className="max-w-xl lg:pt-8">
           <p className="eyebrow">Free quote</p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+          <SplitReveal
+            as="h1"
+            className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]"
+          >
             Let&apos;s get your business found.
-          </h1>
+          </SplitReveal>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Tell us a bit about your business and we&apos;ll send a free quote
             — with a real plan for getting you found online.

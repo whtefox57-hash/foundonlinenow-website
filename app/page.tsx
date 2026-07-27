@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CtaBlock from "@/components/CtaBlock";
+import DoorReveal from "@/components/DoorReveal";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
 import PricingTeaser from "@/components/PricingTeaser";
@@ -7,6 +8,7 @@ import Process from "@/components/Process";
 import Segmentation from "@/components/Segmentation";
 import SeoExplainer from "@/components/SeoExplainer";
 import Testimonials from "@/components/Testimonials";
+import TradesMarquee from "@/components/TradesMarquee";
 import TrustStrip from "@/components/TrustStrip";
 import ValueCards from "@/components/ValueCards";
 import WorkGrid from "@/components/WorkGrid";
@@ -29,6 +31,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TradesMarquee />
+
+      {/* THE SIGNATURE — scroll-driven door reveal (invisible → found) */}
+      <DoorReveal />
 
       {/* HIDDEN UNTIL READY: flip flags.showTrustStrip in lib/site.ts */}
       {flags.showTrustStrip && <TrustStrip />}

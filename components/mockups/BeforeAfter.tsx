@@ -228,7 +228,7 @@ export default function BeforeAfter() {
 
       <div>
         <div className="mb-4 text-center">
-          <h3 className="text-xl font-extrabold tracking-tight text-slate-500">
+          <h3 className="font-display text-xl font-bold tracking-tight text-slate-500">
             OLD WEBSITE
           </h3>
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
@@ -248,7 +248,7 @@ export default function BeforeAfter() {
 
       <div>
         <div className="mb-4 text-center">
-          <h3 className="text-xl font-extrabold tracking-tight text-brand">
+          <h3 className="font-display text-xl font-bold tracking-tight text-brand">
             NEW WEBSITE
           </h3>
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep/70">
